@@ -74,22 +74,21 @@ from sales
 SELECT customer_id as NAME, product_name
 FROM temp t
 JOIN menu m ON m.product_id=t.product_id
-where dn =1
-group by customer_id,product_name;
+where dn =1;
 
 -- 4. What is the most purchased item on the menu and how many times was it purchased by all customers?
-SELECT product_name name,count(product_Name) as most_purchased_item
+SELECT product_name name,count(product_Name) as purchased_count
 from sales s 
 join menu m on s.product_id=m.product_id
 group by product_name
-order by most_purchased_item desc
+order by purchased_count desc
 limit 1;
 -- 5. Which item was the most popular for each customer?
 with sorted_table as(
 select customer_id,product_id ,count(product_id) p,dense_rank()over(partition by customer_id order by count(product_id ) desc )rn
 from sales
 group by customer_id,product_id)
-select customer_id,product_name as popular_product, p count
+select customer_id,product_name as popular_product, p order_count
 from sorted_table st 
 join menu m on m.product_Id=st.product_id
 where rn =1
@@ -140,7 +139,7 @@ group by customer_id;
 -- 10. In the first week after a customer joins the program (including their join date) they earn 2x points on all items, not just sushi - how many points do customer A and B have at the end of January?
 with points_table as(
 select s.customer_id,(case when 0<=datediff(order_date,join_date)and datediff(order_date,join_date)<=7 then price*20 
-						   when m.product_name='sushi' then price*20
+						               when m.product_name='sushi' then price*20
                            else price*10 end ) as points,order_date
 from sales s
 join menu m on m.product_id=s.product_id 
