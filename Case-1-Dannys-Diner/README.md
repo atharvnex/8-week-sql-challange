@@ -40,7 +40,7 @@
 |Customer_id| unique customer identifier|
 |Order_date | Date of purchase          |
 |Product_id | Product purchased         |
-|
+
 
 - #### *Menu Table ->*
 
@@ -49,7 +49,7 @@
 |Product_id   | Unique product  identifier|
 |Product_name | Name of product           |
 |Price        | Product price             |
-|
+
 
 - #### *Members Table ->*
 
@@ -57,13 +57,13 @@
 |------------|---------------|
 |Customer_id | Id of Customer who became Member|
 |Join_date   | Joining date of danny's loyalty program| 
-|
+
 
 ---
 
 ### ***🧾Entity Relationship Diagram***
 
-![Entity Relationship Diagram](images\relationship-diagram.png)
+![Entity Relationship Diagram](images/relationship-diagram.png)
 ---
 ### ***SQL Questions/Solutions***
 
